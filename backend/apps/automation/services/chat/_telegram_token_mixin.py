@@ -49,8 +49,8 @@ class TelegramTokenMixin:  # pragma: no cover
             if not db_configs:
                 return {}
             key_mapping = {
-                "chat_platforms.telegram.bot_token": "BOT_TOKEN",
-                "chat_platforms.telegram.supergroup_id": "SUPERGROUP_ID",
+                "telegram_bot_token": "BOT_TOKEN",
+                "telegram_supergroup_id": "SUPERGROUP_ID",
             }
             config = {internal: db_configs[db] for db, internal in key_mapping.items() if db_configs.get(db)}
             logger.debug(f"从 SystemConfig 加载 Telegram 配置: {list(config.keys())}")
